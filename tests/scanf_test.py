@@ -68,6 +68,11 @@ def test_hex():
     assert scanf_star("%X", "50")[0]  == 0x50
 
 
+def test_hex_stops_at_non_hex_letters():
+    assert scanf_star("%x%r", "0xaFG") == (0xAF, "G")
+    assert scanf_star("%X", "GZ") is None
+
+
 def test_octal():
     assert scanf_star("%o", "050")[0] == 0o50
     assert scanf_star("%o", "777")[0] == 0o777

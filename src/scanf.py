@@ -60,7 +60,7 @@ scanf_translate = [
         (r"%s", r"(\S+)", lambda x:x),
         (r"%\*s", r"(?:\S+)", None),
 
-        (r"%[xX]", r"((?:0[xX])?[\dA-Za-f]+)", lambda x:int(x, 16)),
+        (r"%[xX]", r"((?:0[xX])?[\dA-Fa-f]+)", lambda x:int(x, 16)),
         (r"%\*[xX]", r"(?:(?:0[xX])?[\dA-Fa-f]+)", None),
 
         (r"%o", r"(?:0[oO])?([0-7]+)", lambda x:int(x, 8)),
